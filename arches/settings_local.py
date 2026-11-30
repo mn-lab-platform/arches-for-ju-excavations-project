@@ -77,6 +77,10 @@ STATICFILES_DIRS = [WRAPPER_MEDIA_DIR, os.path.join(APP_DIR, 'media')] + list(ST
 if 'arches_for_excavation' not in INSTALLED_APPS:
     INSTALLED_APPS += ('arches_for_excavation',)
 
+ES_MAPPING_MODIFIER_CLASSES = [
+    'arches_for_excavation.search.es_mapping_modifier.RelatedResourceNameModifier',
+]
+
 CUSTOM_PROCESSOR = 'arches_for_excavation.context_processors.custom_context'
 if CUSTOM_PROCESSOR not in TEMPLATES[0]['OPTIONS']['context_processors']:
     TEMPLATES[0]['OPTIONS']['context_processors'].append(CUSTOM_PROCESSOR)
@@ -188,25 +192,39 @@ enable_external_oauth = enable_external_oauth.lower() in ['true', '1', 't']
 
 if enable_external_oauth:
     EXTERNAL_OAUTH_CONFIGURATION = {
-        "default_user_groups": ["<DEFAULT_USER_GROUPS>"],
-        "user_domains": ["<USER_DOMAINS>"],
+        "default_user_groups": ["Resource Viewer"],
+        "user_domains": ["gmail.com", "uj.edu.pl", "pw.edu.pl", "pwr.edu.pl"],
         "uid_claim": "preferred_username",
-        "app_id": "<APP_ID>",
+        "app_id": "afJUe-dev",
         "app_secret": get_optional_env_variable("EXTERNAL_OAUTH_SECRET"),
         "scopes": ["openid", "profile", "email"],
         "validate_id_token": True,
-        "oidc_discovery_url": "<OIDC_DISCOVERY_URL>",
+        "oidc_discovery_url": "https://login.mn.cenagis.edu.pl/realms/marenostrum/.well-known/openid-configuration"
     }
     SESSION_COOKIE_SAMESITE = "Lax"
 
 RESOURCE_GRAPH_IDS = {
+    "arches_system_settings": "ff623370-fa12-11e6-b98b-6c4008b05c4c",
     "annotation": "d1894fdd-41b3-44d3-aebb-ab44999f881e",
+    "architectural_detail": "55b6e26e-2da2-44a2-bacd-744c38114a4d",
+    "building": "e2ebfc06-2cdc-422f-87cc-8f7a2b0bab3d",
+    "building_part": "5d496904-7da4-4f0d-9f49-02c4701c76f0",
     "context": "2c536779-d3e6-43ef-bc0c-cd4d97dc8c6c",
     "coordinate_system": "855343ec-9d7c-4947-970c-e80b6cfacc4f",
     "digital_resource_3d": "039f5a45-82e2-4597-8609-d24c758bfd59",
     "digital_resource_iiif": "f1b9e37a-c3ba-4c26-a797-7f16302c031c",
+    "pottery_collection": "32a4c0b9-ab8c-47a0-a42f-99cd3ad392fe",
+    "pottery_record_amphorae": "c09880b6-f404-4747-8038-a53938093437",
+    "pottery_record_kitchen_ware": "9a8bf6db-3e28-4528-81b6-d394f9e72cc7",
+    "pottery_record_lamps": "61b403ae-906c-4cba-ab64-8393c91561d1",
+    "pottery_record_plain_ware": "08c52b0f-c734-455b-aaef-e2f70ddae793",
+    "pottery_record_storage_vessels": "aeeea75c-9251-45fe-9fa6-85e5153e9091",
+    "pottery_record_table_ware": "124255a2-f11d-4a52-94f4-a06b791c4a60",
     "special_find": "ac939663-80ce-43df-967d-42def45ef333",
     "trench": "cc91f1ff-6ea8-422c-be14-b818660f66f8",
+    "plaster": "dd421693-b73d-11eb-96c4-020063fe0012",
+    "study_of_the_city": "2f89fd4f-7263-11ec-a163-020018630001",
+    "urban_layout": "768e5c1b-d292-11eb-b45b-020063fe0012",
 }
 
 resource_viewer_group_id = 13
