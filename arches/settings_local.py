@@ -192,14 +192,14 @@ enable_external_oauth = enable_external_oauth.lower() in ['true', '1', 't']
 
 if enable_external_oauth:
     EXTERNAL_OAUTH_CONFIGURATION = {
-        "default_user_groups": ["Resource Viewer"],
-        "user_domains": ["gmail.com", "uj.edu.pl", "pw.edu.pl", "pwr.edu.pl"],
+        "default_user_groups": ["<DEFAULT_USER_GROUPS>"],
+        "user_domains": ["<USER_DOMAINS>"],
         "uid_claim": "preferred_username",
-        "app_id": "afJUe-dev",
+        "app_id": "<APP_ID>",
         "app_secret": get_optional_env_variable("EXTERNAL_OAUTH_SECRET"),
         "scopes": ["openid", "profile", "email"],
         "validate_id_token": True,
-        "oidc_discovery_url": "https://login.mn.cenagis.edu.pl/realms/marenostrum/.well-known/openid-configuration"
+        "oidc_discovery_url": "<OIDC_DISCOVERY_URL>",
     }
     SESSION_COOKIE_SAMESITE = "Lax"
 
