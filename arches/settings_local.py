@@ -197,6 +197,7 @@ if enable_external_oauth:
         "validate_id_token": True,
         "oidc_discovery_url": "<OIDC_DISCOVERY_URL>",
     }
+    SESSION_COOKIE_SAMESITE = "Lax"
 
 RESOURCE_GRAPH_IDS = {
     "annotation": "d1894fdd-41b3-44d3-aebb-ab44999f881e",
