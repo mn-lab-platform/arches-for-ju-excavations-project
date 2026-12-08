@@ -202,6 +202,7 @@ if enable_external_oauth:
         "oidc_discovery_url": "<OIDC_DISCOVERY_URL>",
     }
     SESSION_COOKIE_SAMESITE = "Lax"
+    LOGIN_REDIRECT_URL = "/"
 
 RESOURCE_GRAPH_IDS = {
     "arches_system_settings": "ff623370-fa12-11e6-b98b-6c4008b05c4c",
