@@ -210,7 +210,7 @@ services:
       - "-upload-dir=/data"
       - "-port=1080"
       - "-base-path=/tus/files/"      
-      - "-cors-allow-origin=${DEPLOY_HOST}"
+      - "-cors-allow-origin=${TUS_CORS_ALLOW_ORIGIN:-${DEPLOY_HOST}}"
       - "-behind-proxy"
       - "-disable-download"
       - "-hooks-http=http://arches:8000/api/webhooks/tusd"

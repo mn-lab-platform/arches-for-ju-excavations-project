@@ -37,6 +37,10 @@ DJANGO_DEBUG=False
 DJANGO_PORT=8000
 PUBLIC_PORT=80
 DEPLOY_HOST=YOUR_DEPLOY_HOST
+# Local dev only (DJANGO_DEBUG=True): the browser on :8000 talks to tusd on :1080 directly,
+# so tusd must allow that origin (CORS). Uncomment locally; leave commented in production,
+# where tusd falls back to DEPLOY_HOST.
+# TUS_CORS_ALLOW_ORIGIN='^https?://(localhost|127\.0\.0\.1)(:8000)?$'
 DOMAIN_NAMES=localhost 127.0.0.1 YOUR_DEPLOY_HOST
 # NOTE: Only set BUILD_PRODUCTION=True if you have well over
 # 8GB of system RAM. Otherwise, yarn will likely error out.
