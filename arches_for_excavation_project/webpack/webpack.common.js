@@ -353,6 +353,9 @@ module.exports = () => {
                 new webpack.DefinePlugin({ 
                     'process.env.CESIUM_ION_TOKEN': JSON.stringify(process.env.CESIUM_ION_TOKEN)
                 }),
+                new webpack.DefinePlugin({
+                    'process.env.DJANGO_DEBUG': JSON.stringify(String(process.env.DJANGO_DEBUG).toLowerCase() === 'true')
+                }),
             ],
             resolve: {
                 modules: [Path.resolve(__dirname, PROJECT_RELATIVE_NODE_MODULES_PATH)],
