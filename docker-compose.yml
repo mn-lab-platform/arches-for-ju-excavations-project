@@ -29,7 +29,7 @@ services:
 
   arches_elasticsearch:
     container_name: arches_elasticsearch
-    image: elasticsearch:8.5.3
+    image: elasticsearch:9.5.7
     restart: unless-stopped
     env_file:
       - ./.env
@@ -77,7 +77,7 @@ services:
       context: .
       dockerfile: arches/Dockerfile
       additional_contexts:
-        excavation_app: ../arches-for-excavation-application
+        excavation_app: ../arches-for-ju-excavations
       args:
         ARCHES_PROJECT: ${ARCHES_PROJECT}
         ARCHES_ROOT: ${ARCHES_ROOT}
@@ -108,36 +108,36 @@ services:
       - arches-static:/static_root
       - uploads:/arches_app/${ARCHES_PROJECT}/${ARCHES_PROJECT}/uploadedfiles
       - ../arches_data/:/arches_data
-      - ../arches-for-excavation-application/arches_for_excavation:/opt/venv/lib/python3.13/site-packages/arches_for_excavation
+      - ../arches-for-ju-excavations/arches_for_excavation:/opt/venv/lib/python3.13/site-packages/arches_for_excavation
     networks:
       - arches_for_excavation_net
 
 
-  verify:
-    image: arches-verify:latest
-    build:
-      context: ../verify-service
-      dockerfile: Dockerfile
-    restart: unless-stopped
-    environment:
-      VERIFY_DB_HOST: ${PGHOST}
-      VERIFY_DB_PORT: ${PGPORT}
-      VERIFY_DB_NAME: ${PGDBNAME}
-      VERIFY_DB_USER: verify_reader
-      VERIFY_DB_PASSWORD: ${VERIFY_DB_PASSWORD:?Set VERIFY_DB_PASSWORD in .env}
-      VERIFY_REDIS_URL: redis://arches_redis:6379/2
-    depends_on:
-      arches:
-        condition: service_started
-      arches_redis:
-        condition: service_started
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-    networks:
-      - arches_for_excavation_net
+  # verify:
+  #   image: arches-verify:latest
+  #   build:
+  #     context: ../verify-service
+  #     dockerfile: Dockerfile
+  #   restart: unless-stopped
+  #   environment:
+  #     VERIFY_DB_HOST: ${PGHOST}
+  #     VERIFY_DB_PORT: ${PGPORT}
+  #     VERIFY_DB_NAME: ${PGDBNAME}
+  #     VERIFY_DB_USER: verify_reader
+  #     VERIFY_DB_PASSWORD: ${VERIFY_DB_PASSWORD:?Set VERIFY_DB_PASSWORD in .env}
+  #     VERIFY_REDIS_URL: redis://arches_redis:6379/2
+  #   depends_on:
+  #     arches:
+  #       condition: service_started
+  #     arches_redis:
+  #       condition: service_started
+  #   healthcheck:
+  #     test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+  #     interval: 30s
+  #     timeout: 5s
+  #     retries: 3
+  #   networks:
+  #     - arches_for_excavation_net
 
   nginx:
     container_name: nginx
@@ -151,7 +151,6 @@ services:
       - uploads:/media_root/uploadedfiles:ro                        
     depends_on:
       - arches
-      - verify
     networks:
       - arches_for_excavation_net
 

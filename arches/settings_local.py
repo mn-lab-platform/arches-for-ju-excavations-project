@@ -87,12 +87,12 @@ STATICFILES_DIRS = [WRAPPER_MEDIA_DIR, os.path.join(APP_DIR, 'media')] + list(ST
 _extension_apps = (
     'arches_for_excavation',
     'rest_framework',
-    'arches_resource_sets',
-    'arches_search',
-    'arches_modular_reports',
-    'arches.extensions.querysets',
-    'arches.extensions.vue_components',
-    'arches.extensions.controlled_lists',
+    # 'arches_resource_sets',
+    # 'arches_search',
+    # 'arches_modular_reports',
+    # 'arches.extensions.querysets',
+    # 'arches.extensions.vue_components',
+    # 'arches.extensions.controlled_lists',
 )
 INSTALLED_APPS = tuple(app for app in INSTALLED_APPS if app not in _extension_apps)
 _core_app_index = INSTALLED_APPS.index('arches.app')

@@ -407,6 +407,9 @@ module.exports = () => {
                     ...templateFilepathLookup,
                     ...imageFilepathLookup,
                     ...nodeModulesAliases,
+                    'select-woo$': Path.resolve(PROJECT_RELATIVE_NODE_MODULES_PATH, 'select-woo'),
+                    'select-woo-src': Path.resolve(PROJECT_RELATIVE_NODE_MODULES_PATH, 'select-woo', 'src', 'js', 'select2'),
+                    'ckeditor-jquery': Path.resolve(PROJECT_RELATIVE_NODE_MODULES_PATH, 'ckeditor4', 'adapters', 'jquery.js'),
                     // Legacy AMD modules in the excavation app require the package root.
                     // MapLibre 6 exposes only an ESM import condition for that root.
                     'maplibre-gl$': Path.join(PROJECT_RELATIVE_NODE_MODULES_PATH, 'maplibre-gl', 'dist', 'maplibre-gl.mjs'),

@@ -37,12 +37,12 @@ metadata.update(
 
 applications = (
     ("arches_for_excavation", "arches_for_excavation"),
-    ("arches_resource_sets", "arches_resource_sets"),
-    ("arches_search", "arches_search"),
-    ("arches_modular_reports", "arches_modular_reports"),
-    ("arches_querysets", "arches.extensions.querysets"),
-    ("arches_vue_components", "arches.extensions.vue_components"),
-    ("arches_controlled_lists", "arches.extensions.controlled_lists"),
+    # ("arches_resource_sets", "arches_resource_sets"),
+    # ("arches_search", "arches_search"),
+    # ("arches_modular_reports", "arches_modular_reports"),
+    # ("arches_querysets", "arches.extensions.querysets"),
+    # ("arches_vue_components", "arches.extensions.vue_components"),
+    # ("arches_controlled_lists", "arches.extensions.controlled_lists"),
 )
 
 metadata["ARCHES_APPLICATIONS"] = [label for label, _ in applications]

@@ -159,17 +159,16 @@ WORKDIR ${ARCHES_ROOT}
 
 RUN rm -rf /root/.cache/pip/*
 
-RUN pip install --upgrade pip
+RUN pip install --upgrade pipaq
 RUN pip install --force-reinstall -U setuptools
 
-# Install the current stable release of the Arches application and make an Arches project.
+# Install Arches from the current dev/8.2.x branch and make an Arches project.
 RUN pip install supervisor \
     && pip install pytz --upgrade \
     && pip install tzdata --upgrade \
     && pip install Redis \
     && pip install gunicorn \
-    && pip install --pre arches==8.2.0a12 arches-search==0.1.0a20 \
-        "arches-modular-reports @ git+https://github.com/archesproject/arches-modular-reports.git@dev/2.1.x" \
+    && pip install --pre --no-cache-dir "git+https://github.com/archesproject/arches.git@dev/8.2.x" \
     && pip install rasterio \
     && pip install pyproj==3.7.2 \
     && pip install pyvips \
@@ -236,7 +235,7 @@ RUN mkdir -p /var/log/celery
 # Now install NPM
 WORKDIR ${APP_ROOT}
 # RUN echo "NPM install....";
-# RUN npm install
+RUN npm install --legacy-peer-deps
 
 # Set some settings to make NPM less fussy
 RUN npm config set cafile null
@@ -246,10 +245,11 @@ RUN npm config set strict-ssl false
 RUN rm -rf ${APP_ROOT}/node_modules
 RUN rm -f ${APP_ROOT}/package-lock.json
 # Now do the NPM install
-RUN npm install
+RUN npm install --legacy-peer-deps
 
 # Make sure the entry point is available and lacks weird characters
 # that don't work in a Linux OS
+COPY ./${ARCHES_PROJECT}/tsconfig.json ${APP_ROOT}/tsconfig.json
 COPY /arches/entrypoint.sh ${APP_ROOT}/entrypoint.sh
 RUN chmod -R 700 ${APP_ROOT}/entrypoint.sh &&\
   dos2unix ${APP_ROOT}/entrypoint.sh
