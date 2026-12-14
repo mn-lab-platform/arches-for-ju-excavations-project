@@ -37,7 +37,7 @@ DJANGO_DEBUG=False
 DJANGO_PORT=8000
 PUBLIC_PORT=80
 DEPLOY_HOST=YOUR_DEPLOY_HOST
-DOMAIN_NAMES=localhost 127.0.0.1 YOUR_DEPLOY_HOST
+DOMAIN_NAMES='arches localhost 127.0.0.1 YOUR_DEPLOY_HOST'
 # NOTE: Only set BUILD_PRODUCTION=True if you have well over
 # 8GB of system RAM. Otherwise, yarn will likely error out.
 BUILD_PRODUCTION=False
