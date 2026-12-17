@@ -36,6 +36,9 @@ IIIF_TUS_RESULTS_DIR = "/arches_data/iiif_tus_results"
 
 TITILER_DATA_MOUNT = "/data"
 
+# The generated project settings default to False, independently of the app.
+SEARCH_THUMBNAILS = True
+
 IIIF_GEOTIFF_META_DIR = os.path.join(
     APP_ROOT,
     UPLOADED_FILES_DIR,
